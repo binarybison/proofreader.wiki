@@ -1,0 +1,1 @@
+Proofreader is neither sound nor complete, and AI-generated Lean or Rocq formalizations are not to be trusted until a person has checked them against the paper. See [Limitations and Disclaimers](Limitations-and-Disclaimers). · [Repository](https://github.com/binarybison/proofreader) · MIT License

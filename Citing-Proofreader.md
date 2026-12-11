@@ -1,15 +1,21 @@
 # Citing Proofreader
 
-Proofreader is described in *Proofreader: Informally Auditing Formal Proofs with LLMs* ([Ward, 2026](https://my.vanderbilt.edu/bryancward/projects/proofreader/)). If Proofreader contributes to a paper of yours, whether by catching an issue you fixed before submission or as the methodology in a paper about papers, please cite:
+Proofreader is described in *Proofreader: Informally Auditing Formal Proofs with LLMs* ([Ward, 2026](https://doi.org/10.5281/zenodo.21302109)), archived on Zenodo (DOI [10.5281/zenodo.21302109](https://doi.org/10.5281/zenodo.21302109)). If Proofreader contributes to a paper of yours, whether by catching an issue you fixed before submission, in a subsequent erratum, or as the methodology in a paper about papers, please cite:
 
 ```bibtex
 @misc{ward2026proofreader,
-  author = {Ward, Bryan C.},
-  title  = {{Proofreader}: Informally Auditing Formal Proofs with {LLMs}},
-  year   = {2026},
-  url    = {https://my.vanderbilt.edu/bryancward/projects/proofreader/}
+  author       = {Ward, Bryan C.},
+  title        = {{Proofreader: Informally Auditing Formal Proofs with
+                   LLMs}},
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {v1.0.0},
+  doi          = {10.5281/zenodo.21302109},
+  url          = {https://doi.org/10.5281/zenodo.21302109}
 }
 ```
+
+More about the project is on the [Proofreader project page](https://my.vanderbilt.edu/bryancward/projects/proofreader/).
 
 ## Provenance
 

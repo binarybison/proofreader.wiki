@@ -15,10 +15,10 @@ Before launching, `/proofread` prints a short plan (the stages, roughly how many
 With formalization and time caps:
 
 ```text
-> /proofread papers/my-draft.tex formalize=lean library=~/lean/my-rt-library budget=20 total_budget=60
+> /proofread papers/my-draft.tex formalize=rocq library=prosa budget=20 total_budget=60
 ```
 
-See [Options and Configuration](Options-and-Configuration) for every setting.
+See [Options and Configuration](Options-and-Configuration) for every setting, and [Prosa](Prosa) for setting up the library used here.
 
 > [!NOTE]
 > Expect a full run to take a while and to use a non-trivial number of tokens. Cost is dominated by counterexample hunts, formalization and adjudication, and it varies widely with how many results are flagged. Use `total_budget=` to cap wall-clock time.

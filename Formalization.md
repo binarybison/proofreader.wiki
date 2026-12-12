@@ -6,18 +6,22 @@
 A counterexample hunt that finds nothing is weak evidence: it sampled the space and came back empty. With `formalize=lean` or `formalize=rocq`, `/proofread` adds Stage 3b, which states target results in a proof assistant on a foundational library you name and tries to settle them with a kernel check.
 
 ```text
-> /proofread papers/my-draft.tex formalize=lean library=~/lean/my-rt-library
-> /proofread papers/my-draft.tex formalize=rocq library=prosa targets=theorem-3,lemma-5 budget=25 total_budget=90
+> /proofread papers/my-draft.tex formalize=rocq library=prosa
+> /proofread papers/my-draft.tex formalize=rocq library=~/prosa targets=theorem-3,lemma-5 budget=25 total_budget=90
+> /proofread papers/my-draft.tex formalize=lean library=~/lean/my-math-project
 ```
 
 ## Choosing a library
 
-Formal statements are built on the library's definitions of tasks, schedules, policies and schedulability, rather than on definitions invented for the occasion. The library's definitions have been reviewed, so statements inherit their rigor, and nothing foundational is rebuilt per paper.
+Proofreader is library-agnostic: it formalizes on any Lean or Rocq library you name. Formal statements are built on the library's definitions (for a real-time paper: tasks, jobs, arrival sequences, schedules, policies and schedulability), rather than on definitions invented for the occasion. The library's definitions have been reviewed, so statements inherit their rigor, and nothing foundational is rebuilt per paper.
 
-- **Rocq:** [Prosa](https://prosa.mpi-sws.org/) is the established library for real-time systems.
-- **Lean:** any Mathlib-based library that defines the concepts your paper needs. There is no established Lean library for real-time scheduling today; for theory or mathematics papers, Mathlib alone suffices.
+| Paper | Recommended library |
+|---|---|
+| Real-time systems | **Rocq with [Prosa](Prosa)**, the exemplar: the established, readable library for schedulability analysis. `/proofreader-setup` can install it for you. |
+| Mathematics, theoretical CS | **Lean with Mathlib**, or a Lean library built on it. There is no established Lean library for real-time scheduling today. |
+| Anything else | Any Lean project or Rocq development you already use. |
 
-[`/proofreader-setup`](First-Time-Setup#setting-up-formalization) finds a library you already have, or helps you build Prosa or create a Mathlib project, and test-compiles it. The formalizer **never modifies the library**: it writes into `proofreader-report/formal/` and checks against the library's build, recording the exact check command, library version and toolchain.
+[`/proofreader-setup`](First-Time-Setup#setting-up-formalization) finds a library you already have, installs Prosa (with your approval, or as commands for you to run), or creates a Mathlib project, and test-compiles it. For Rocq it also records the opam switch the library was built in (`opam_switch`), since compiled Rocq files load only under the Rocq version that built them. The formalizer **never modifies the library**: it writes into `proofreader-report/formal/` and checks against the library's build, recording the exact check command, library version and toolchain.
 
 ## What gets built
 
@@ -88,4 +92,4 @@ It shows no proofs: the kernel has checked them, so your attention goes to **wha
 
 ## After you have vetted it
 
-The formalization is an artifact for you to review, not a library contribution. Its style, structure and proof techniques may not match a project such as Prosa, and it has not been through that project's review. If you choose, you can polish it and present it as supplementary material, in a follow-up paper, or as the starting point for a contribution made under the library's own guidelines and with its maintainers.
+The formalization is an artifact for you to review, not a library contribution. Its style, structure and proof techniques may not match a project such as [Prosa](Prosa#after-you-have-vetted-a-formalization), and it has not been through that project's review. If you choose, you can polish it and present it as supplementary material, in a follow-up paper, or as the starting point for a contribution made under the library's own guidelines and with its maintainers.

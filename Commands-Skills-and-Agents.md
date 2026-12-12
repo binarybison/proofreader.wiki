@@ -7,7 +7,7 @@ Proofreader consists of four slash commands, inline skills that run in the main 
 | Command | What it does |
 |---|---|
 | [`/proofread <paper>`](https://github.com/binarybison/proofreader/blob/main/commands/proofread.md) | The full pipeline; see [How It Works](How-It-Works). Writes a report directory. |
-| [`/proofreader-setup`](https://github.com/binarybison/proofreader/blob/main/commands/proofreader-setup.md) | One-time setup: checks tools, finds or builds a formalization library, saves settings. See [First-Time Setup](First-Time-Setup). |
+| [`/proofreader-setup`](https://github.com/binarybison/proofreader/blob/main/commands/proofreader-setup.md) | One-time setup: checks tools, installs Rocq and [Prosa](Prosa) (or finds or builds another Lean or Rocq library), test-compiles it, and saves settings. See [First-Time Setup](First-Time-Setup). |
 | [`/stress-test-defense <result>`](https://github.com/binarybison/proofreader/blob/main/commands/stress-test-defense.md) | Runs a fresh defender, then a fresh arbiter, on an existing finding, and synthesizes their outputs. |
 | [`/diff-proofread <old> <new>`](https://github.com/binarybison/proofreader/blob/main/commands/diff-proofread.md) | Compares two drafts (or two report directories): fixed, regressed, new, unchanged. See [Workflows](Workflows#revision-rounds-with-diff-proofread). |
 

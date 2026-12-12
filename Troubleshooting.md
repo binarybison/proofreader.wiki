@@ -8,6 +8,14 @@ Run `/proofreader-setup check`. It installs and writes nothing, and reports the 
 
 Run [`/proofreader-setup`](First-Time-Setup). With formalization on, `/proofread` test-compiles your library before launching; if that preflight fails, it shows the error and offers `formalize=off` or stopping to fix the setup.
 
+## Rocq reports "bad version number" or cannot find Prosa
+
+Compiled Rocq files load only under the Rocq version that built them, so a Prosa built in one opam switch fails in another (`… has bad version number … compiled with another version of Rocq`). Set `opam_switch` to the switch your Prosa was built in (`/proofreader-setup` finds it by test-compiling in every switch), or re-run `/proofreader-setup`. See [Prosa: Why Proofreader records the opam switch](Prosa#why-proofreader-records-the-opam-switch).
+
+## The opam package gives an older Prosa than the latest release
+
+The Rocq opam repository can trail Prosa's newest release. Install from source instead: `/proofreader-setup` detects this and recommends it, and the [Prosa](Prosa#installing-prosa) page has the commands.
+
 ## PDF verdicts look wrong around equations
 
 PDF extraction can silently garble math. Check the *OCR-based equations* section of `report.md` against the paper, and prefer LaTeX source when you have it. Make sure `pymupdf` and `pymupdf4llm` are installed; without them Proofreader falls back to weaker extraction and cannot render pages for OCR. See [Paper Input and LaTeX](Paper-Input-and-LaTeX).

@@ -17,23 +17,35 @@ After [installing](Installation), run the setup command once in the directory wh
 5. **Offers the remaining standing choices:** `mode`, `fetch`, `total_budget` and `domain`, each with its default and a reason you might change it.
 6. **Writes `.claude/proofreader.local.md`** after showing you its full content, keeping any keys you did not change.
 
-It ends with a table of each check (PDF extraction, LaTeX, prover, library, test compile, settings file), its status (`ok`, `installed`, `skipped`, `missing`, `failed`), and the exact command to fix anything that is not `ok`.
+It ends with a table of each check (PDF extraction, LaTeX, prover, opam switch, library, test compile, settings file), its status (`ok`, `installed`, `skipped`, `missing`, `failed`), and the exact command to fix anything that is not `ok`.
 
 **It asks before acting.** Every install, build, clone or file write is shown first and waits for your approval. It installs into your active Python environment, opam switch or `elan`, never uses `sudo` or `--break-system-packages` without asking, and never modifies a library checkout except to build it.
 
 ## Setting up formalization
 
-Formalization is optional. If you plan to use it, read [Formalization](Formalization) and the [disclaimers about autoformalized proofs](Limitations-and-Disclaimers#autoformalized-proofs) first.
+Formalization is optional, and Proofreader works with any Lean or Rocq library. For real-time systems papers we recommend Rocq with [Prosa](Prosa); for mathematics or theory papers, Lean with Mathlib. If you plan to use formalization, read [Formalization](Formalization) and the [disclaimers about autoformalized proofs](Limitations-and-Disclaimers#autoformalized-proofs) first.
 
-### Rocq with Prosa
+### Rocq with Prosa (recommended for real-time papers)
 
-[Prosa](https://prosa.mpi-sws.org/) is the established library for real-time scheduling. Setup:
+[Prosa](Prosa) is the exemplar library: the established, readable Rocq library for real-time schedulability analysis. Setup can install it for you.
 
-1. Checks for Rocq (`rocq --version`, or `coqc --version` on older installs) and your opam switches.
-2. Looks for an existing Prosa: a checkout you name, an opam install, or a `prosa*` directory in likely places such as `~/prosa`, `~/src` or `~/code`.
-3. Test-compiles a two-line file that imports a Prosa module, using the exact command the formalizer uses. A library counts as ready only when this compiles.
-4. If Prosa is missing, offers to build it from source, step by step. The opam package `coq-prosa` stops at 0.5 (Coq < 8.17), so for Rocq 9.x Prosa is built from source: clone `https://github.com/PROSA-Project/prosa`, use an opam switch with the Rocq and MathComp versions Prosa's README requires (at the time of writing, `rocq-core` 9.0–9.1 and MathComp 2.4–2.5), and run `make -j<cores>` (about 5 minutes on 8 cores).
-5. Records `library:` as the checkout's absolute path, or `prosa` for an opam install.
+1. **opam.** Checks for opam, the OCaml package manager through which Rocq and Prosa are distributed, and offers to install it (`brew install opam` on macOS, the distribution package or official installer on Linux) and run `opam init`.
+2. **Finds an existing Prosa** in **every** opam switch, not only the active one, and in checkouts it finds or you name (`~/prosa`, `~/src`, `~/code`, …). A Prosa compiled under one Rocq version cannot be loaded by another, so each candidate is paired with the switch it was built in.
+3. **Test-compiles** a one-line Prosa import with `opam exec --switch=<switch> -- rocq c …`, the command the formalizer uses. A library counts as ready only when this compiles.
+4. **If none compiles, or the one found is older than the latest release, offers to install the latest Prosa release.** It compares the latest release tag with the newest opam package and recommends whichever route installs the latest release:
+   - **From source:** a checkout of the latest release, in a switch created by Prosa's own `scripts/mk-opam-switch.sh`, built with `make`. The route while the opam repository trails the latest release, and for browsing or modifying Prosa.
+   - **Released package:** a dedicated switch, `proofreader-prosa`, with the `rocq-prosa` package from the Rocq opam repository, once opam has the latest release.
+   - **Guide only:** the complete command sequence, for you to run yourself.
+
+   Creating a switch compiles OCaml, Rocq and MathComp, which takes a while; setup says so before starting. Versions come from Prosa's own README and scripts, not from Proofreader, so they stay current.
+5. **Records** `library:` (`prosa` for the package, or the checkout path) and `opam_switch:`, so `/proofread` uses the right Rocq whatever switch your shell has active.
+6. **Points you to Prosa's documentation**, since checking the formalization review means reading the Prosa definitions it names.
+
+See the [Prosa](Prosa) page for details and the manual commands.
+
+### Another Rocq library
+
+Setup asks for the checkout path, reads the logical name from its `_CoqProject` and its build steps from its README, finds the switch it builds in, test-compiles an import, and records `library:` and `opam_switch:`.
 
 ### Lean
 
@@ -52,7 +64,7 @@ Setup also asks which results to formalize (`targets`, default `flagged`) and a 
 /proofreader-setup check
 ```
 
-With `check`, setup installs nothing and writes nothing; it only reports. You can also pre-answer questions: `/proofreader-setup formalize=rocq library=~/prosa`.
+With `check`, setup installs nothing and writes nothing; it only reports. You can also pre-answer questions: `/proofreader-setup formalize=rocq library=~/prosa opam_switch=my-rocq-switch`.
 
 ## Next step
 

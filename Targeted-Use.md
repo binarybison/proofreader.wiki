@@ -98,7 +98,8 @@ Returns a self-contained brief addressed to the author, useful as a starting dra
 ## Formalize one result
 
 ```text
-> Formalize Theorem 3 of papers/my-draft.tex in Rocq on ~/prosa.
+> Formalize Theorem 3 of papers/my-draft.tex in Rocq on Prosa (library: prosa,
+>   opam switch: proofreader-prosa).
 ```
 
 > [!CAUTION]

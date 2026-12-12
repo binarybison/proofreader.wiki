@@ -10,7 +10,8 @@ Pass options after the paper path: `/proofread <paper.pdf|.tex> key=value …` (
 | `format` | `markdown` | Format of finding briefs and the formalization review: `markdown`, `latex`, `html` (one self-contained page) or `pdf` (compiled from LaTeX, `.tex` kept). `report.md` is always Markdown. |
 | `out` | `proofreader-report/` | Report directory. |
 | `formalize` | `off` | Turn on [formalization](Formalization): `off`, `lean` or `rocq`. |
-| `library` | — | Library to formalize against: a local path (a Lake project, or a Prosa checkout) or `prosa` if installed in your active opam switch. |
+| `library` | — | Library to formalize against: `prosa` (installed with opam), a local path to a Prosa checkout or another Rocq library, or a Lake project. See [Prosa](Prosa). |
+| `opam_switch` | — | Rocq only: the opam switch the library was built in (e.g. `proofreader-prosa`). Checks run through `opam exec --switch=…`, whatever switch your shell has active. Unset: the active switch. `/proofreader-setup` records it. |
 | `targets` | `flagged` | Which results to formalize: `flagged`, `all`, or a comma-separated list of labels (e.g. `theorem-3,lemma-5`). |
 | `hunt` | `auto` | Counterexample-hunt policy: `auto` (full hunt where the audit found a falsifiable issue, short sweep elsewhere), `full` (full hunt on every flagged result) or `audit` (hunt only where the audit found a falsifiable issue; the 1.x behavior). |
 | `budget` | — | Soft time budget in minutes **per open-ended subagent** (each full hunt or formalization pass; short hunts get `min(8, budget)`; the reviewer, defender and arbiter get about half). If unset, the orchestrator picks a default and logs it. |
@@ -34,8 +35,9 @@ Put YAML frontmatter with the same keys in `.claude/proofreader.local.md` in you
 ```markdown
 ---
 mode: rigorous
-formalize: lean
-library: ~/lean/my-rt-library
+formalize: rocq
+library: prosa
+opam_switch: proofreader-prosa
 targets: flagged
 hunt: auto
 budget: 20
@@ -50,7 +52,7 @@ The file is read in every supported tool, not only Claude Code.
 
 | Command | Arguments |
 |---|---|
-| `/proofreader-setup` | `[formalize=off\|lean\|rocq] [library=<path\|name>] [check]` |
+| `/proofreader-setup` | `[formalize=off\|lean\|rocq] [library=<path\|name>] [opam_switch=<name>] [check]` |
 | `/diff-proofread` | `<old paper or report dir> <new paper or report dir> [mode=…] [domain=…] [format=…]` |
 | `/stress-test-defense` | `<result-label> [mode=adversarial\|rigorous]` |
 

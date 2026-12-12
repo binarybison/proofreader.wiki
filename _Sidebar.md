@@ -18,6 +18,7 @@
 
 **Features**
 - [Formalization](Formalization)
+- [Prosa](Prosa)
 - [Domain Packs](Domain-Packs)
 - [Commands, Skills and Agents](Commands-Skills-and-Agents)
 

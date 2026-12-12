@@ -13,7 +13,7 @@ Proofreader is an agentic LLM tool for **pre-submission self-review of formal, p
 ## Getting started
 
 1. [Installation](Installation): Claude Code, Codex, OpenCode, Antigravity, or any other LLM tool.
-2. [First-Time Setup](First-Time-Setup): run `/proofreader-setup` once per project.
+2. [First-Time Setup](First-Time-Setup): run `/proofreader-setup` once per project. It can also install Rocq and [Prosa](Prosa) for formalization.
 3. [Quick Start](Quick-Start): run `/proofread` on a paper and read the report.
 
 ## Using Proofreader
@@ -28,6 +28,7 @@ Proofreader is an agentic LLM tool for **pre-submission self-review of formal, p
 ## Features
 
 - [Formalization](Formalization): optional Lean or Rocq formalization on a library you name, with independent statement review.
+- [Prosa](Prosa): the exemplar formalization library for real-time systems, and how `/proofreader-setup` installs it.
 - [Domain Packs](Domain-Packs): subfield knowledge for real-time systems and network calculus, and how to write your own.
 - [Commands, Skills and Agents](Commands-Skills-and-Agents): reference for every component.
 

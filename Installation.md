@@ -16,7 +16,7 @@ Proofreader is written as a Claude Code plugin. The same skills and agents run i
 - **Python 3.9+.** The installer uses only the standard library.
 - **PyMuPDF** for PDF input: `pip install pymupdf pymupdf4llm`. `pymupdf4llm` is the preferred text extractor, and PyMuPDF renders pages to images for equation OCR.
 - **Optional, for `format=latex` or `format=pdf`:** a TeX distribution with `latexmk` and `lualatex` (or `xelatex`).
-- **Optional, for [formalization](Formalization):** a Lean 4 toolchain (`elan`) with your library built, or Rocq with [Prosa](https://prosa.mpi-sws.org/) built. [First-Time Setup](First-Time-Setup) checks and helps build these.
+- **Optional, for [formalization](Formalization):** a Rocq or Lean toolchain with a built library. For real-time papers we recommend Rocq with [Prosa](Prosa), which [First-Time Setup](First-Time-Setup) can install for you (opam, a dedicated switch and the `rocq-prosa` package) or walk you through. For Lean, `elan` and a built Lake project.
 
 Clone the repository once:
 
